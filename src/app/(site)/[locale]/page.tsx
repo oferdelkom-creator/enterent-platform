@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/logo";
@@ -17,6 +18,18 @@ export default function Home() {
 
   return (
     <main className="flex min-h-screen flex-col items-center bg-slate-50">
+      <Script id="cloudflare-public-home-analytics" strategy="afterInteractive">{`(() => {
+  if (location.protocol !== "https:" || location.hostname !== "www.enterent.org" ||
+      !["/", "/en", "/en/", "/ru", "/ru/"].includes(location.pathname) ||
+      location.search || location.hash || document.querySelector("script[data-cf-beacon]")) return;
+  if (document.referrer && !/^https?:\\/\\/[^/?#]+\\/$/i.test(document.referrer)) return;
+  const beacon = document.createElement("script");
+  beacon.defer = true;
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.referrerPolicy = "no-referrer";
+  beacon.setAttribute("data-cf-beacon", '{"token":"67947b89ced946ea86acde56982adfaa","spa":false}');
+  document.body.appendChild(beacon);
+})();`}</Script>
       <header className="flex w-full items-center justify-between px-6 py-4">
         <Logo />
         <nav className="flex items-center gap-4 text-sm">
